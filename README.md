@@ -19,7 +19,7 @@ PBKDF2 · scrypt · HKDF · bcrypt* · Argon2* · strength meter · HMAC · hash
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY.** A key-management and password-hashing utility.
+> ⚠️ **AUTHORISED USE ONLY** — A key-management and password-hashing utility. Unauthorised use is illegal.
 
 ## 📌 Overview
 
@@ -55,6 +55,13 @@ the password from the environment, not argv.
 - Non-interactive CLI subcommands: `derive`, `genpass`, `salt`, `identify`
   (with `--password-env` to avoid argv leakage)
 - Interactive menu-driven TUI
+
+## ⚙️ Requirements
+
+- **Linux**
+- Prebuilt binary: nothing else needed
+- From source: Python 3.8+, standard library only
+- Optional (`pip install .[extra]`): `bcrypt`, `argon2-cffi`, `pyperclip`
 
 ## 📥 Install
 
