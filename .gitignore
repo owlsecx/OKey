@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# OKey state / output (written under ~/.local/state/okey)
+okey_state/
+
+# compiled binary
+OKey
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

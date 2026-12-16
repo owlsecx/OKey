@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OKey
+GenericName=Key Derivation & Password Hashing
+Comment=Derive keys with PBKDF2/scrypt/bcrypt/Argon2/HKDF — strength meter, salt, HMAC, hash identify, benchmark and portable key export
+Exec=x-terminal-emulator -e bash -c "OKey; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OCipher;
+Keywords=OKey;owlsec;kdf;pbkdf2;scrypt;argon2;bcrypt;hkdf;password;hmac;
+StartupNotify=true

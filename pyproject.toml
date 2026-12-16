@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "okey"
+version = "1.0"
+description = "Key derivation & password hashing — PBKDF2 / scrypt / HKDF (stdlib) plus optional bcrypt & Argon2, with a password-strength meter, salt generation, hash verification, KDF benchmark, password generator, HMAC signing and portable JSON key export/import"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+keywords = ["kdf", "pbkdf2", "scrypt", "argon2", "bcrypt", "hkdf", "password", "hmac", "owlsec"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security :: Cryptography",
+]
+
+[project.optional-dependencies]
+extra = ["bcrypt", "argon2-cffi", "pyperclip"]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OKey = "okey.entry_point:main"
+
+[tool.setuptools]
+packages = ["okey"]

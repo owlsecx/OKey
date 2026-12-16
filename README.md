@@ -1,91 +1,96 @@
-# 🦉 OKey
+<h1 align="center">🦉 OKey</h1>
+
+<p align="center"><b>Key Derivation &amp; Password Hashing</b><br/>
+PBKDF2 · scrypt · HKDF · bcrypt* · Argon2* · strength meter · HMAC · hash identify · benchmark</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-OCipher-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Source_by_2027-red?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.1-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OCipher-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **OKey** — Key Derivation & Password Hashing
+<p align="center">
+  <a href="https://github.com/owlsecx/OKey/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
-
----
+> ⚠️ **AUTHORISED USE ONLY.** A key-management and password-hashing utility.
 
 ## 📌 Overview
 
-OKey derives cryptographic keys from passwords and manages password hashing utilities. It supports PBKDF2, scrypt, bcrypt, Argon2id, and HKDF (stdlib for PBKDF2/scrypt; optional libs for bcrypt/Argon2), plus password generation, salt generation, and hash-format identification via subcommands.
+> 🔓 Fully open source (GNU GPL-3.0) · Python standard library (bcrypt/argon2/pyperclip optional).
 
----
+OKey derives cryptographic keys from passwords using PBKDF2, scrypt and HKDF
+(all standard library) and, when the optional libraries are installed, bcrypt
+and Argon2. It also provides a password-strength meter (entropy + rule scoring
+against a common-password list), salt generation, hash verification, a KDF
+benchmark, a secure password generator, HMAC signing / verification, password-
+hash format identification and portable JSON key export / import. Passwords can
+be supplied via `--password-env` to avoid leaking them in the process list.
+
+## 💭 Why I built this
+
+Every "hash this password" question has a right answer that depends on cost
+parameters, and most tools either hide them or hard-code them. I wanted one
+terminal utility that derives keys with the right KDFs, shows the strength and
+entropy, benchmarks how slow each KDF actually is on this machine, and
+identifies an unknown hash — with a non-interactive mode for scripts that reads
+the password from the environment, not argv.
 
 ## ✨ Features
 
-- Key derivation subcommand with PBKDF2-SHA256/512, scrypt, bcrypt, argon2id, and hkdf-sha256
-- Password via `--password-env` (preferred) or `--password`; hex salt generation when omitted
-- Configurable iteration count, output length, and HKDF info string; JSON output option
-- Secure password generator with length/count and optional no-special charset
-- Random salt/key generation in hex, base64, or base64url formats
-- Password-hash format identification for common hash strings
+- **KDFs** — PBKDF2 (SHA-256/512), scrypt, HKDF (stdlib); bcrypt, Argon2id (optional)
+- **Password strength** — Shannon entropy, rule scoring, common-password check
+- **Salt / key generation** (CSPRNG), configurable size
+- **Hash verification** and **hash-type identification** (bcrypt / Argon2 / MD5 / …)
+- **KDF benchmark** — measure cost per algorithm on this host
+- **Password generator** (configurable charset / length)
+- **HMAC** signing & verification
+- **Portable key export / import** (JSON)
+- Non-interactive CLI subcommands: `derive`, `genpass`, `salt`, `identify`
+  (with `--password-env` to avoid argv leakage)
+- Interactive menu-driven TUI
 
----
+## 📥 Install
 
-## ⚙️ Requirements
-
-- **Linux**
-- **No Python installation needed** — runs as a standalone executable
-
----
+```bash
+git clone https://github.com/owlsecx/OKey.git
+cd OKey
+pip install .                 # core tool (PBKDF2 / scrypt / HKDF)
+pip install ".[extra]"        # + bcrypt, argon2-cffi, pyperclip
+# or: python3 -m okey
+```
 
 ## 🚀 Usage
 
 ```bash
-./OKey derive --password-env PASS --algo pbkdf2-sha256 --iter 600000 --json
-./OKey genpass --length 24 --count 3
-./OKey salt --bytes 32 --fmt hex
-./OKey --help
+OKey                                                       # interactive menu
+OKey derive --password-env PW --algo argon2id --len 32     # derive a key
+OKey derive --password-env PW --algo pbkdf2-sha256 --iter 600000 --json
+OKey genpass --len 24                                      # generate a password
+OKey salt --len 32                                         # random salt
+OKey identify '$2b$12$....'                                # identify a hash
 ```
 
----
+## 🗂️ Project layout
+
+A Python package (`okey/`): `logging_setup`, `optional_deps`,
+`colour_design_system`, `config`, `banner`, `input_helpers`, `strength_engine`,
+`salt_generator`, `kdf`, `hmac_signing`, `password_generator`, `key_io`,
+`kdf_menu`, the action modules (`action_derive`, `action_strength`,
+`action_verify`, `action_benchmark`, `action_salt`, `action_hmac`,
+`action_genpass`, `action_import`), `help_screen`, `main_menu`, `cli_support`
+and `entry_point`.
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
-
-🔗 [owlsec.org](https://owlsec.org)
-
----
+275+ original security and privacy tools — [owlsec.org](https://owlsec.org).
 
 ## ©️ License
 
-© 2026 Owlsec LLC. All rights reserved — source will be published by 1 January 2027.
-
-*Tools are distributed as pre-built executables until their source is published, by 1 January 2027 at the latest.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is a pre-built executable until its source is published. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./OKey --help   # watch every network call
-firejail --net=none ./OKey --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+© 2026 Khaled.s.Haddad / Owlsec LLC — [GNU GPL-3.0](LICENSE).
