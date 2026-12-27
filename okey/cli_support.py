@@ -31,6 +31,8 @@ def _parse_cli() -> None:
             "  Prefer --password-env over --password (avoids argv leakage)."
         ),
     )
+    parser.add_argument(
+        "--version", action="version", version=f"OKey v{VERSION} — {SITE}")
     sub = parser.add_subparsers(dest="cmd")
 
     p_derive = sub.add_parser(
@@ -64,6 +66,14 @@ def _parse_cli() -> None:
 
     p_id = sub.add_parser("identify", help="Identify a password-hash format")
     p_id.add_argument("hash", help="Hash string to identify")
+
+    p_aud = sub.add_parser("audit", help="Wordlist audit against a PBKDF2/scrypt derived key")
+    p_aud.add_argument("--wordlist", required=True, help="Candidate password list (one per line)")
+    p_aud.add_argument("--salt", required=True, help="Hex salt used to derive the key")
+    p_aud.add_argument("--expected", required=True, help="Expected derived key (hex)")
+    p_aud.add_argument("--algo", default="pbkdf2-sha256",
+                       help="pbkdf2-sha256 | pbkdf2-sha512 | scrypt (default pbkdf2-sha256)")
+    p_aud.add_argument("--iter", type=int, default=600_000, help="PBKDF2 iterations")
 
     args = parser.parse_args()
 
@@ -129,6 +139,42 @@ def _parse_cli() -> None:
             sys.exit(1)
         for name, note in hits:
             print(f"{name}\t{note}")
+
+    elif args.cmd == "audit":
+        import hmac as _hm
+        try:
+            salt = bytes.fromhex(args.salt.strip().replace(" ", ""))
+            expected = bytes.fromhex(args.expected.strip().replace(" ", ""))
+        except ValueError as exc:
+            sys.exit(f"[\u2718] Invalid hex: {exc}")
+        algo = args.algo.lower()
+        dklen = len(expected)
+
+        def _derive(cand: str) -> bytes:
+            if algo == "pbkdf2-sha256":
+                return kdf_pbkdf2(cand, salt, args.iter, dklen, "sha256")
+            if algo == "pbkdf2-sha512":
+                return kdf_pbkdf2(cand, salt, args.iter, dklen, "sha512")
+            if algo == "scrypt":
+                return kdf_scrypt(cand, salt, 2**14, 8, 1, dklen)
+            sys.exit(f"[\u2718] Unsupported --algo for audit: {args.algo}")
+
+        tried = 0
+        try:
+            with open(args.wordlist, encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    cand = line.rstrip("\r\n")
+                    if not cand:
+                        continue
+                    tried += 1
+                    if _hm.compare_digest(_derive(cand), expected):
+                        print(f"[\u2714] PASSWORD FOUND after {tried} guess(es): {cand}")
+                        sys.exit(0)
+        except OSError as exc:
+            sys.exit(f"[\u2718] {exc}")
+        print(f"[!] No match in {tried} candidate(s) — password not in this list.",
+              file=sys.stderr)
+        sys.exit(1)
 
     else:
         main_menu()

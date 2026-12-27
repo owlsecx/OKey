@@ -83,9 +83,13 @@ def main_menu() -> None:
         print()
         print(SEP)
 
-        choice = input(
-            color("  [»] Select: ", C.CYAN)
-        ).strip().upper()
+        try:
+            choice = input(
+                color("  [»] Select: ", C.CYAN)
+            ).strip().upper()
+        except EOFError:
+            print(color(f"\n\n  [✔] OKey closed.  {DEV}  ·  {SITE}\n", C.CYAN))
+            sys.exit(0)
 
         if choice in _ACTIONS:
             _ACTIONS[choice]()

@@ -20,6 +20,9 @@ def main():
         else:
             log.info("OKey session started.")
             main_menu()
+    except EOFError:
+        print(color(f"\n\n  [✔] OKey closed.  {DEV}  ·  {SITE}\n", C.CYAN))
+        sys.exit(0)
     except KeyboardInterrupt:
         clear()
         print(color(

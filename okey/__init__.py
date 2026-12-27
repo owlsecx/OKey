@@ -6,7 +6,7 @@
 # identification and portable JSON key export/import. Standard library
 # only; bcrypt / argon2-cffi / pyperclip are optional.
 
-__version__ = "1.0"
+__version__ = "2.0.0"
 __author__  = "khaled.s.haddad"
 __website__ = "owlsec.org"
 __license__ = "GPL-3.0"

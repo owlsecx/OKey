@@ -8,18 +8,14 @@ PBKDF2 · scrypt · HKDF · bcrypt* · Argon2* · strength meter · HMAC · hash
   <img src="https://img.shields.io/badge/Category-OCipher-0a0a0a?style=flat-square&labelColor=b30000" alt="Category OCipher"/>
   <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
   <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3.8+"/>
-  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
-<p align="center">
-  <a href="https://github.com/owlsecx/OKey/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
-  <a href="https://owlsec.org"><b>owlsec.org</b></a>
-</p>
+<p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — A key-management and password-hashing utility. Unauthorised use is illegal.
+> ⚠️ **AUTHORISED USE ONLY.** A key-management and password-hashing utility.
 
 ## 📌 Overview
 
@@ -52,16 +48,11 @@ the password from the environment, not argv.
 - **Password generator** (configurable charset / length)
 - **HMAC** signing & verification
 - **Portable key export / import** (JSON)
-- Non-interactive CLI subcommands: `derive`, `genpass`, `salt`, `identify`
+- Non-interactive CLI subcommands: `derive`, `genpass`, `salt`, `identify`, `audit`
+- **Wordlist audit** — `okey audit --wordlist FILE --salt HEX --expected HEX` tries each
+  candidate against a PBKDF2/scrypt derived key (offline; exit 0 = found, 1 = exhausted)
   (with `--password-env` to avoid argv leakage)
 - Interactive menu-driven TUI
-
-## ⚙️ Requirements
-
-- **Linux**
-- Prebuilt binary: nothing else needed
-- From source: Python 3.8+, standard library only
-- Optional (`pip install .[extra]`): `bcrypt`, `argon2-cffi`, `pyperclip`
 
 ## 📥 Install
 
