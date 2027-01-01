@@ -62,7 +62,7 @@ the password from the environment, not argv.
 
 - **OS:** Linux (Debian / Owl OS / Ubuntu / Kali / Arch)
 - **Python:** 3.8+
-- **Optional / third-party Python packages:** `argon2`, `bcrypt`, `pyperclip`
+- **Optional / third-party Python packages:** `argon2-cffi`, `bcrypt`, `pyperclip`
 
 ## 📥 Install
 
